@@ -1,0 +1,24 @@
+@extends('layout.base')
+
+@section('title', 'Editar Producto')
+
+@section('content')
+<div class="max-w-lg mx-auto py-6">
+    <h1 class="text-2xl font-semibold mb-4">Editar Producto</h1>
+
+    <form action="{{ route('producto.update', $producto) }}" method="POST" class="card bg-base-100 p-6 space-y-4">
+        @csrf
+        @method('PUT')
+
+        <div>
+            <label for="nombre" class="label">nuvo Nombre del producto</label>
+            <input type="text" name="nombreProducto" id="nombreProducto" value="{{ $producto->nombreProducto }}" class="input input-bordered w-full">
+        </div>
+
+        <div class="flex justify-end gap-2">
+            <button type="submit" class="btn btn-accent">Actualizar</button>
+            <a href="{{ route('producto.index') }}" class="btn btn-ghost">Cancelar</a>
+        </div>
+    </form>
+</div>
+@endsection

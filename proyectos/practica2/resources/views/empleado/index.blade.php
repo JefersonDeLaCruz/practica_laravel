@@ -4,6 +4,11 @@
 
 @section('content')
 <div class="max-w-5xl mx-auto py-6">
+    @if (session('success'))
+    <div>
+        <h1 class="mx-auto text-2xl text-green-500 font-semibold"> {{ session('success') }}</h1>
+    </div>
+    @endif
     <div class="flex justify-between items-center mb-4">
         <h1 class="text-2xl font-semibold">Empleado</h1>
         <a href="{{ route('empleado.create') }}" class="btn btn-primary">Nuevo Empleado</a>
@@ -33,7 +38,7 @@
                             <form action="{{ route('empleado.destroy', $empleado) }}" method="POST" class="inline">
                                 @csrf
                                 @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-error" onclick="return confirm('¿Eliminar este registro?')">Eliminar</button>
+                                <button type="submit" class="btn btn-sm btn-error" onclick="return confirm('¿Estás seguro de eliminar a {{ $empleado->nombreEmpleado }}?')">Eliminar</button>
                             </form>
                         </td>
                     </tr>

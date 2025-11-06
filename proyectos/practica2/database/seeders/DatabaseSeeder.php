@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Producto;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -25,11 +26,14 @@ class DatabaseSeeder extends Seeder
         $this->call([
 
             CategoriaSeeder::class,
+            ProductoSeeder::class,
+            DepartamentoSeeder::class,
+            CursoSeeder::class,
+            EstudianteSeeder::class,
         ]);
 
-        $this->call(
-            [
-                DepartamentoSeeder::class, 
-            ]);
+        
+
+        
     }
 }
